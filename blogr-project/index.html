@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Blogr - A modern publishing platform for growing your audience and building your online brand.">
+  <title>Blogr | Modern publishing platform</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (fallback icons if images missing) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Original Frontend Mentor Color Palette */
+    :root {
+      --light-red: hsl(13, 100%, 72%);
+      --dark-red: hsl(353, 100%, 62%);
+      --very-dark-blue: hsl(208, 49%, 24%);
+      --grayish-blue: hsl(240, 2%, 79%);
+      --dark-grayish-blue: hsl(207, 13%, 34%);
+      --very-dark-black-blue: hsl(240, 10%, 16%);
+      --white: #ffffff;
+      --gradient-intro: linear-gradient(135deg, var(--light-red), var(--dark-red));
+      --gradient-body: linear-gradient(135deg, hsl(237, 17%, 21%), hsl(237, 23%, 32%));
+      --shadow-dropdown: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
+      --shadow-card: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+      --radius-header: 6rem;
+      --radius-infra: 6rem;
+    }
+
+    body {
+      font-family: 'Ubuntu', sans-serif;
+      font-size: 16px;
+      color: var(--very-dark-blue);
+      background-color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .nav-link, .btn {
+      font-family: 'Overpass', sans-serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ---------- RESPONSIVE IMAGES - FITS ALL DEVICES ---------- */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Make all illustration images responsive */
+    .illustration img,
+    .phone-mock img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Specific sizes per device - Desktop first then mobile */
+    .illustration img {
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .phone-mock img {
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-block;
+      font-weight: 700;
+      border-radius: 2rem;
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      transition: all 0.25s ease-in-out;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn--primary {
+      background: var(--white);
+      color: var(--dark-red);
+    }
+    .btn--primary:hover {
+      background: var(--light-red);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn--outline {
+      background: transparent;
+      border: 1px solid var(--white);
+      color: var(--white);
+    }
+    .btn--outline:hover {
+      background: var(--white);
+      color: var(--dark-red);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- HEADER & NAVIGATION ---------- */
+    .header {
+      background: var(--gradient-intro);
+      border-bottom-left-radius: var(--radius-header);
+      position: relative;
+      overflow: hidden;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0;
+      position: relative;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-link {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: opacity 0.2s;
+    }
+    .nav-link i {
+      font-size: 0.7rem;
+      transition: transform 0.25s;
+    }
+    .nav-item:hover .nav-link i {
+      transform: rotate(180deg);
+    }
+    .dropdown {
+      position: absolute;
+      top: 2.3rem;
+      left: -1.2rem;
+      background: var(--white);
+      border-radius: 0.8rem;
+      padding: 1rem 1.5rem;
+      min-width: 170px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-dropdown);
+      z-index: 100;
+    }
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(5px);
+    }
+    .dropdown a {
+      display: block;
+      color: var(--very-dark-black-blue);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: 'Ubuntu', sans-serif;
+      transition: font-weight 0.2s;
+    }
+    .dropdown a:hover {
+      font-weight: 700;
+    }
+    .nav-auth {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .nav-login {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-signup {
+      background: var(--white);
+      color: var(--dark-red);
+      padding: 0.5rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      transition: all 0.25s;
+    }
+    .nav-signup:hover {
+      background: var(--light-red);
+      color: var(--white);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      color: var(--white);
+      padding: 3rem 0 6rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2.5rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      margin: 6rem 0;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 3rem;
+      color: var(--very-dark-blue);
+    }
+    .two-columns {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .col-text {
+      flex: 1;
+    }
+    .col-image {
+      flex: 1;
+      text-align: center;
+    }
+    .feature {
+      margin-bottom: 2.5rem;
+    }
+    .feature h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .feature p {
+      color: var(--dark-grayish-blue);
+      line-height: 1.6;
+    }
+    .illustration {
+      background: linear-gradient(145deg, #f8f9fc, #eef2f8);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      display: inline-block;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease;
+    }
+    .illustration:hover {
+      transform: translateY(-5px);
+    }
+
+    /* ========== INFRASTRUCTURE SECTION - PHONE BREAKOUT ========== */
+    .infrastructure {
+      background: var(--gradient-body);
+      border-radius: 0 var(--radius-infra) 0 var(--radius-infra);
+      margin: 5rem 0;
+      padding: 4rem 0;
+      position: relative;
+      overflow: visible;
+    }
+    .infrastructure .container {
+      overflow: visible;
+    }
+    .infra-content {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    /* PHONE SIDE - BREAKS OUT WITH NEGATIVE MARGIN */
+    .infra-illustration {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      margin: -100px 0 -100px 0;
+    }
+    /* Phone container - NO BACKGROUND/GLASS */
+    .phone-mock {
+      background: transparent;
+      backdrop-filter: none;
+      border-radius: 0;
+      padding: 0;
+      width: auto;
+      margin: 0 auto;
+      border: none;
+      box-shadow: none;
+    }
+    /* Phone image - bold and prominent */
+    .phone-mock img {
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      filter: drop-shadow(0 25px 35px -10px rgba(0, 0, 0, 0.3));
+      transition: transform 0.3s ease;
+    }
+    .phone-mock img:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    /* Remove any extra backgrounds */
+    .infra-illustration::before,
+    .infra-illustration::after {
+      display: none;
+    }
+    /* Text side */
+    .infra-text {
+      flex: 1;
+      color: var(--white);
+      z-index: 5;
+    }
+    .infra-text h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .infra-text p {
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: var(--very-dark-black-blue);
+      border-top-right-radius: var(--radius-header);
+      padding: 3.5rem 0 2rem;
+      margin-top: 5rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .footer-col h4 {
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .footer-col a {
+      display: block;
+      color: var(--grayish-blue);
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.75rem;
+      color: var(--grayish-blue);
+    }
+
+    /* ---------- HAMBURGER MENU (MOBILE) ---------- */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--white);
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    /* ========== RESPONSIVE DESIGN ========== */
+    /* Tablet (768px - 1024px) */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      .container {
+        padding: 0 2rem;
+      }
+      .illustration img {
+        max-width: 280px;
+      }
+      .phone-mock img {
+        max-width: 300px;
+      }
+      .infra-illustration {
+        margin: -60px 0 -60px 0;
+      }
+    }
+
+    /* Mobile (below 768px) */
+    @media (max-width: 768px) {
+      /* Navigation */
+      .hamburger {
+        display: block;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 5rem;
+        left: -100%;
+        width: 85%;
+        max-width: 320px;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 2rem;
+        border-radius: 1rem;
+        transition: left 0.3s ease;
+        z-index: 1000;
+        box-shadow: var(--shadow-dropdown);
+        gap: 1rem;
+      }
+      .nav-menu.active {
+        left: 1rem;
+      }
+      .nav-list {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-link {
+        color: var(--very-dark-black-blue);
+        justify-content: center;
+      }
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+        box-shadow: none;
+        background: #f0f2f5;
+        padding: 0.8rem;
+        margin-top: 0.5rem;
+        border-radius: 0.5rem;
+      }
+      .dropdown.active-drop {
+        display: block;
+      }
+      .nav-auth {
+        flex-direction: column;
+        margin-top: 1rem;
+        gap: 0.8rem;
+      }
+      .nav-login {
+        color: var(--very-dark-black-blue);
+        text-align: center;
+      }
+      /* Hero */
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      .btn {
+        width: 80%;
+        text-align: center;
+      }
+      /* Sections */
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .two-columns {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .feature h3 {
+        font-size: 1.4rem;
+      }
+      .illustration img {
+        max-width: 220px;
+      }
+      /* Infrastructure - Phone breakout on mobile */
+      .infra-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .infra-illustration {
+        margin: -30px 0 0 0;
+      }
+      .phone-mock img {
+        max-width: 220px;
+      }
+      .infra-text h2 {
+        font-size: 1.6rem;
+      }
+      /* Footer */
+      .footer-grid {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+    }
+
+    /* Small phones (below 480px) */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .illustration img {
+        max-width: 180px;
+      }
+      .phone-mock img {
+        max-width: 180px;
+      }
+      .infra-illustration {
+        margin: -20px 0 0 0;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-up {
+      animation: fadeUp 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="navbar">
+        <div class="logo">Blogr</div>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-menu" id="navMenu">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="#" class="nav-link">Product <i class="fas fa-chevron-down"></i></a>
+              <div class="dropdown">
+                <a href="#">Overview</a>
+                <a href="#">Pricing</a>
+                <a href="#">Marketplace</a>
+                <a href="#">Features</a>
+                <a href="#">Integrations</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Company <i class="fas fa-chevron-down"></i></a>
+              <div class="dropdown">
+                <a href="#">About</a>
+                <a href="#">Team</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">Connect <i class="fas fa-chevron-down"></i></a>
+              <div class="dropdown">
+                <a href="#">Contact</a>
+                <a href="#">Newsletter</a>
+                <a href="#">LinkedIn</a>
+              </div>
+            </li>
+          </ul>
+          <div class="nav-auth">
+            <a href="#" class="nav-login">Login</a>
+            <a href="#" class="nav-signup">Sign Up</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero">
+        <h1>A modern publishing platform</h1>
+        <p>Grow your audience and build your online brand</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn--primary">Start for Free</a>
+          <a href="#" class="btn btn--outline">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== SECTION 1: Designed for the future ========== -->
+    <!-- IMAGE 1: Place your SVG file at: images/1.svg -->
+    <section class="container">
+      <div class="section">
+        <h2 class="section-title">Designed for the future</h2>
+        <div class="two-columns">
+          <div class="col-text">
+            <div class="feature">
+              <h3>Introducing an extensible editor</h3>
+              <p>Blogr features an exceedingly intuitive interface which lets you focus on one thing: creating content. The editor supports management of multiple blogs and allows easy manipulation of embeds such as images, videos, and Markdown. Extensibility with plugins and themes provide a flexible workflow.</p>
+            </div>
+            <div class="feature">
+              <h3>Robust content management</h3>
+              <p>Flexible content management enables users to easily move through posts, increase productivity, and grow your audience. Add collaborators, set publishing schedules, and track analytics in real-time.</p>
+            </div>
+          </div>
+          <div class="col-image">
+            <div class="illustration">
+              <!-- EDITOR IMAGE: images/1.svg -->
+              <img src="to use.svg" alt="Code editor illustration">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 2: Infrastructure with PHONE BREAKOUT ========== -->
+    <!-- IMAGE 2: Place your SVG file at: images/2.svg -->
+    <div class="infrastructure">
+      <div class="container">
+        <div class="infra-content">
+          <div class="infra-illustration">
+            <div class="phone-mock">
+              <!-- PHONE IMAGE: images/2.svg -->
+              <img src="to use 2.svg" alt="Mobile app interface">
+              <p style="margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.6); letter-spacing: 1px;">MODERN INFRASTRUCTURE</p>
+            </div>
+          </div>
+          <div class="infra-text">
+            <h2>State of the Art Infrastructure</h2>
+            <p>With reliability and speed in mind, worldwide data networks deliver optimal content delivery. Built with a serverless architecture and blazing-fast CDN, Blogr ensures that your content is always available and optimized for any device.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 3: Free, open, simple ========== -->
+    <!-- IMAGE 3: Place your SVG file at: images/4.svg -->
+    <section class="container">
+      <div class="section">
+        <div class="two-columns" style="flex-direction: row-reverse; flex-wrap: wrap;">
+          <div class="col-text">
+            <div class="feature">
+              <h3>Free, open, simple</h3>
+              <p>Blogr is a free and open-source application backed by a large community. It helps you shape your content, create engaging experiences, and design your online presence without hidden costs. Easy to set up and powerful to use.</p>
+            </div>
+            <div class="feature">
+              <h3>Powerful tooling</h3>
+              <p>Built-in SEO, custom analytics, and AI-powered content suggestions. Batteries included but not intrusive. Extend your workflow with automated social sharing and advanced scheduling capabilities.</p>
+            </div>
+          </div>
+          <div class="col-image">
+            <div class="illustration">
+              <!-- LAPTOP IMAGE: images/4.svg -->
+              <img src="to use 4.svg" alt="Laptop with dashboard">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Blogr</h4>
+          <a href="#">Home</a>
+          <a href="#">Pricing</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#">Overview</a>
+          <a href="#">Features</a>
+          <a href="#">Integrations</a>
+          <a href="#">Beta</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Team</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#">Contact</a>
+          <a href="#">Newsletter</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Discord</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2026 Blogr. All rights reserved. | Student: Siyanbola Covenant Ireoluwa | Matric: 21/15CA321</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Mobile menu toggle
+      const hamburger = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      
+      if (hamburger) {
+        hamburger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = hamburger.querySelector('i');
+          if (navMenu.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+          } else {
+            icon.className = 'fas fa-bars';
+            document.querySelectorAll('.dropdown.active-drop').forEach(drop => {
+              drop.classList.remove('active-drop');
+            });
+          }
+        });
+      }
+
+      // Mobile dropdown toggles
+      function initMobileDropdowns() {
+        if (window.innerWidth <= 768) {
+          const navItems = document.querySelectorAll('.nav-item');
+          navItems.forEach(item => {
+            const link = item.querySelector('.nav-link');
+            const dropdown = item.querySelector('.dropdown');
+            if (link && dropdown) {
+              link.removeEventListener('click', mobileHandler);
+              link.addEventListener('click', mobileHandler);
+              function mobileHandler(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                document.querySelectorAll('.dropdown.active-drop').forEach(d => {
+                  if (d !== dropdown) d.classList.remove('active-drop');
+                });
+                dropdown.classList.toggle('active-drop');
+              }
+              link.mobileHandler = mobileHandler;
+            }
+          });
+        } else {
+          document.querySelectorAll('.dropdown.active-drop').forEach(drop => {
+            drop.classList.remove('active-drop');
+          });
+        }
+      }
+
+      // Close menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (navMenu && !navMenu.contains(e.target) && !hamburger.contains(e.target) && navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+          const icon = hamburger.querySelector('i');
+          if (icon) icon.className = 'fas fa-bars';
+          document.querySelectorAll('.dropdown.active-drop').forEach(drop => {
+            drop.classList.remove('active-drop');
+          });
+        }
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+          const icon = hamburger.querySelector('i');
+          if (icon) icon.className = 'fas fa-bars';
+          document.querySelectorAll('.dropdown.active-drop').forEach(drop => {
+            drop.classList.remove('active-drop');
+          });
+        }
+        initMobileDropdowns();
+      });
+
+      // Close menu when nav links are clicked (mobile)
+      const allNavLinks = document.querySelectorAll('.nav-menu a, .nav-auth a');
+      allNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            const icon = hamburger.querySelector('i');
+            if (icon) icon.className = 'fas fa-bars';
+            document.querySelectorAll('.dropdown.active-drop').forEach(drop => {
+              drop.classList.remove('active-drop');
+            });
+          }
+        });
+      });
+
+      initMobileDropdowns();
+
+      // Scroll animations
+      const animatedElements = document.querySelectorAll('.feature, .illustration, .phone-mock, .infra-text');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-up');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      animatedElements.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
